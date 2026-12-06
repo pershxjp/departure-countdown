@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saint Lucia Departure Authority</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0e3b43; --sea2:#14525c; --sand:#f2e3c6; --paper:#fff8e8;
+  --coral:#e8505b; --sun:#f4b942; --ink:#10252a; --muted:#5d7377;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sea)}
+body{
+  font-family:var(--body);color:var(--ink);line-height:1.5;min-height:100vh;
+  background:
+    radial-gradient(circle at 85% -10%, var(--sea2), transparent 55%),
+    var(--sea);
+  padding:0 16px 48px;
+}
+.bar{max-width:980px;margin:0 auto;padding:18px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--sand);font-size:.9rem}
+.bar b{font-family:var(--display);font-weight:800;letter-spacing:.01em}
+.bar span{opacity:.75}
+
+/* boarding pass */
+.pass{max-width:980px;margin:8px auto 0;background:var(--paper);border-radius:22px;display:grid;grid-template-columns:1fr 230px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.main{padding:34px 36px 30px}
+.stub{background:var(--sun);padding:34px 24px;border-left:3px dashed var(--ink);position:relative;display:flex;flex-direction:column;gap:14px}
+.stub::before,.stub::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--sea)}
+.stub::before{top:-14px}.stub::after{bottom:-14px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.2vw,3.6rem);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
+.sub{margin-top:12px;color:var(--muted);max-width:44ch}
+
+.clock{display:flex;gap:12px;margin:30px 0 8px;flex-wrap:wrap}
+.unit{text-align:center}
+.tiles{display:flex;gap:4px}
+.tile{
+  width:clamp(34px,7.4vw,58px);height:clamp(54px,11.5vw,88px);background:var(--ink);color:var(--paper);
+  font-family:var(--display);font-weight:800;font-size:clamp(2rem,6.6vw,3.4rem);
+  display:flex;align-items:center;justify-content:center;border-radius:8px;position:relative;
+}
+.tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--paper);opacity:.18}
+.tile.flip{animation:flip .38s ease-out}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-80deg)}100%{transform:rotateX(0)}}
+.unit small{display:block;margin-top:8px;font-weight:600;color:var(--muted);font-size:.85rem}
+.sep{align-self:center;font-family:var(--display);font-weight:800;font-size:2.2rem;color:var(--coral);margin-bottom:26px}
+
+.status{margin-top:22px;display:flex;align-items:flex-start;gap:14px}
+.stamp{flex:none;border:3px solid var(--coral);color:var(--coral);font-family:var(--display);font-weight:800;padding:4px 12px;border-radius:6px;transform:rotate(-5deg);font-size:1.05rem;white-space:nowrap}
+#msg{min-height:3em;font-size:1.05rem}
+
+.field label{display:block;font-size:.8rem;font-weight:600;color:#6b5412}
+.field div{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1.2}
+.barcode{margin-top:auto;height:54px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 14px,transparent 14px 16px)}
+
+footer{max-width:980px;margin:28px auto 0;color:var(--sand);opacity:.6;font-size:.85rem;text-align:center}
+
+@media (max-width:720px){
+  body{padding:0 10px 32px}
+  .bar{padding:14px 4px;font-size:.82rem}
+  .pass{grid-template-columns:1fr;border-radius:18px}
+  .main{padding:24px 16px 22px}
+  h1{font-size:2.5rem;max-width:none}
+  .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:24px 0 4px}
+  .unit{min-width:0}
+  .tiles{gap:3px}
+  .tile{flex:1;width:auto;min-width:0;height:clamp(64px,19vw,92px);font-size:clamp(1.9rem,9.5vw,3rem)}
+  .unit small{font-size:.8rem}
+  .sep{display:none}
+  .status{flex-direction:column;gap:14px;margin-top:20px}
+  .stamp{font-size:1rem}
+  #msg{min-height:0}
+  .stub{border-left:0;border-top:3px dashed var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:26px 16px 20px}
+  .stub::before,.stub::after{top:-14px;bottom:auto}
+  .stub::before{left:-14px}.stub::after{right:-14px;left:auto}
+  .field:first-child{grid-column:1/-1}
+  .barcode{grid-column:1/-1;margin-top:0;height:46px}
+}
+@media (prefers-reduced-motion:reduce){.tile.flip{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="bar"><b>Saint Lucia Departure Authority</b><span>Office of Emotional Readiness &amp; Rum Oversight</span></div>
+
+<section class="pass" aria-label="Boarding pass countdown">
+  <div class="main">
+    <h1 id="title">Time remaining on this dirty rock</h1>
+    <p class="sub">Official countdown to wheels-up. Departure is scheduled for Tuesday, December 15 at 4:26 PM. Sunsets are non-refundable, but you will not miss them.</p>
+
+    <div class="clock" role="timer" aria-live="off">
+      <div class="unit"><div class="tiles" id="t-d"></div><small>days</small></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="tiles" id="t-h"></div><small>hours</small></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="tiles" id="t-m"></div><small>minutes</small></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="tiles" id="t-s"></div><small>seconds</small></div>
+    </div>
+
+    <div class="status">
+      <div class="stamp" id="stamp">STATUS: CAN'T WAIT</div>
+      <div id="msg"></div>
+    </div>
+  </div>
+
+  <aside class="stub">
+    <div class="field"><label>Passenger</label><div>Pershawn Jn Pierre</div></div>
+    <div class="field"><label>From</label><div>Saint Lucia</div></div>
+    <div class="field"><label>To</label><div>Reality</div></div>
+    <div class="field"><label>Seat</label><div>34B, middle</div></div>
+    <div class="field"><label>Boarding</label><div>Tue 15 Dec, 4:26 PM</div></div>
+    <div class="barcode" aria-hidden="true"></div>
+  </aside>
+</section>
+
+<footer>Not affiliated with any airline, government, or your boss. Pack sunscreen anyway.</footer>
+
+<script>
+// ====== EDIT IF NEEDED ======
+// Saint Lucia is UTC-4 all year (no daylight saving).
+var DEPARTURE = new Date("2026-12-15T16:26:00-04:00").getTime();
+// ==================================
+
+var DAY = 86400000, HR = 3600000, MIN = 60000;
+var prev = {};
+
+function pad(n, len){ n = String(n); while(n.length < len) n = "0" + n; return n; }
+
+function setTiles(id, value, len){
+  var el = document.getElementById(id), str = pad(value, len);
+  if (el.children.length !== str.length){
+    el.innerHTML = "";
+    for (var i = 0; i < str.length; i++){ var t = document.createElement("div"); t.className = "tile"; el.appendChild(t); }
+  }
+  for (var j = 0; j < str.length; j++){
+    var tile = el.children[j];
+    if (tile.textContent !== str[j]){
+      tile.textContent = str[j];
+      if (prev[id] !== undefined){
+        tile.classList.remove("flip"); void tile.offsetWidth; tile.classList.add("flip");
+      }
+    }
+  }
+  prev[id] = str;
+}
+
+function phase(ms){
+  var d = ms / DAY;
+  if (ms <= 0)   return "You are free. Please do not look back at the rock.";
+  if (ms < HR)   return "Boarding. Sprint if necessary. Do not wave goodbye.";
+  if (ms < 3*HR) return "Airport mode. Bag is packed, passport located, patience gone.";
+  if (d < 1)     return "Final day. You have already mentally left the building.";
+  if (d < 2)     return "Tomorrow-ish. The suitcase has been ready since last week.";
+  if (d < 4)     return "A few sleeps left. You are checking the clock like it owes you money.";
+  if (d < 7)     return "Under a week. Every sunset is just a reminder that the flight is closer.";
+  return "Plenty of days left, which is exactly the problem. Stay strong.";
+}
+
+function tick(){
+  var ms = DEPARTURE - Date.now(), left = Math.max(0, ms);
+
+  setTiles("t-d", Math.floor(left / DAY), 2);
+  setTiles("t-h", Math.floor(left % DAY / HR), 2);
+  setTiles("t-m", Math.floor(left % HR / MIN), 2);
+  setTiles("t-s", Math.floor(left % MIN / 1000), 2);
+
+  document.getElementById("stamp").textContent = ms <= 0 ? "STATUS: GONE" : "STATUS: CAN'T WAIT";
+  document.getElementById("msg").textContent = phase(ms);
+  document.getElementById("title").textContent = ms <= 0 ? "The dirty rock has been left behind" : "Time remaining on this dirty rock";
+}
+
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
+
